@@ -9,13 +9,6 @@ def test_progress_tracking_save_and_retrieve():
     # Arrange
     user_id = "test_user_1"
     lesson_id = "lesson_1"
-    progress_data = {
-        "user_id": user_id,
-        "lesson_id": lesson_id,
-        "exercise_id": "exercise_1",
-        "completed": True,
-        "attempts": 3
-    }
     
     # Act - Save progress
     from src.models.user_progress import UserProgress
@@ -31,8 +24,8 @@ def test_progress_tracking_save_and_retrieve():
     )
     save_result = progress_service.save_progress(progress)
     
-    # Act - Retrieve progress
-    retrieved_progress = progress_service.get_progress(user_id, lesson_id)
+    # Act - Retrieve progress (must include exercise_id to match the saved key)
+    retrieved_progress = progress_service.get_progress(user_id, lesson_id, "exercise_1")
     
     # Assert
     assert save_result is not None
@@ -74,8 +67,8 @@ def test_progress_tracking_update_existing():
     # Act - Update progress
     update_result = progress_service.save_progress(updated_progress)
     
-    # Act - Retrieve updated progress
-    retrieved_progress = progress_service.get_progress(user_id, lesson_id)
+    # Act - Retrieve updated progress (must include exercise_id to match the saved key)
+    retrieved_progress = progress_service.get_progress(user_id, lesson_id, "exercise_1")
     
     # Assert
     assert update_result is not None
