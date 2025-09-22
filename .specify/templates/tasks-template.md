@@ -1,4 +1,4 @@
-# Tasks: [FEATURE NAME]
+# Tasks: Create a Jupyter Based Notebook Learning Tool
 
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), research.md, data-model.md, contracts/
@@ -43,52 +43,78 @@
 - Paths shown below assume single project - adjust based on plan.md structure
 
 ## Phase 3.1: Setup
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create project structure per implementation plan in src/ and tests/ directories
+- [ ] T002 Initialize Python project with Jupyter Notebook dependencies in requirements.txt
+- [ ] T003 [P] Configure linting and formatting tools (flake8, black) in pyproject.toml
 
 ## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
 **CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-- [ ] T004 [P] Contract test POST /api/users in tests/contract/test_users_post.py
-- [ ] T005 [P] Contract test GET /api/users/{id} in tests/contract/test_users_get.py
-- [ ] T006 [P] Integration test user registration in tests/integration/test_registration.py
-- [ ] T007 [P] Integration test auth flow in tests/integration/test_auth.py
+- [ ] T004 [P] Contract test POST /api/cells/execute in tests/contract/test_execute_cell.py
+- [ ] T005 [P] Contract test POST /api/progress/save in tests/contract/test_save_progress.py
+- [ ] T006 [P] Integration test code execution in tests/integration/test_code_execution.py
+- [ ] T007 [P] Integration test progress tracking in tests/integration/test_progress_tracking.py
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
-- [ ] T008 [P] User model in src/models/user.py
-- [ ] T009 [P] UserService CRUD in src/services/user_service.py
-- [ ] T010 [P] CLI --create-user in src/cli/user_commands.py
-- [ ] T011 POST /api/users endpoint
-- [ ] T012 GET /api/users/{id} endpoint
-- [ ] T013 Input validation
-- [ ] T014 Error handling and logging
+- [ ] T008 [P] Lesson model in src/models/lesson.py
+- [ ] T009 [P] Exercise model in src/models/exercise.py
+- [ ] T010 [P] UserProgress model in src/models/user_progress.py
+- [ ] T011 [P] NotebookCell model in src/models/notebook_cell.py
+- [ ] T012 [P] LessonService in src/services/lesson_service.py
+- [ ] T013 [P] ExerciseService in src/services/exercise_service.py
+- [ ] T014 [P] ProgressService in src/services/progress_service.py
+- [ ] T015 [P] NotebookService in src/services/notebook_service.py
+- [ ] T016 POST /api/cells/execute endpoint in src/api/cells.py
+- [ ] T017 POST /api/progress/save endpoint in src/api/progress.py
+- [ ] T018 Input validation for code execution in src/validation/code_validation.py
+- [ ] T019 Error handling and beginner-friendly error messages in src/utils/error_handler.py
 
 ## Phase 3.4: Integration
-- [ ] T015 Connect UserService to DB
-- [ ] T016 Auth middleware
-- [ ] T017 Request/response logging
-- [ ] T018 CORS and security headers
+- [ ] T020 Connect models to local file storage in src/storage/file_storage.py
+- [ ] T021 Integrate with Jupyter Notebook server in src/integration/jupyter_integration.py
+- [ ] T022 Request/response logging in src/utils/logging.py
+- [ ] T023 Implement lesson navigation interface in src/ui/lesson_navigator.py
 
 ## Phase 3.5: Polish
-- [ ] T019 [P] Unit tests for validation in tests/unit/test_validation.py
-- [ ] T020 Performance tests (<200ms)
-- [ ] T021 [P] Update docs/api.md
-- [ ] T022 Remove duplication
-- [ ] T023 Run manual-testing.md
+- [ ] T024 [P] Unit tests for validation in tests/unit/test_code_validation.py
+- [ ] T025 [P] Unit tests for error handling in tests/unit/test_error_handler.py
+- [ ] T026 [P] Update API documentation in docs/api.md
+- [ ] T027 [P] Create user guide based on quickstart.md in docs/user_guide.md
+- [ ] T028 Performance tests for code execution (<1 second)
+- [ ] T029 Remove duplication and refactor code
+- [ ] T030 Run manual-testing.md and verify quickstart guide
 
 ## Dependencies
-- Tests (T004-T007) before implementation (T008-T014)
-- T008 blocks T009, T015
-- T016 blocks T018
-- Implementation before polish (T019-T023)
+- Tests (T004-T007) before implementation (T008-T019)
+- Model tasks (T008-T011) before service tasks (T012-T015)
+- Service tasks (T012-T015) before endpoint tasks (T016-T017)
+- Core implementation (T008-T019) before integration (T020-T023)
+- Integration (T020-T023) before polish (T024-T030)
 
 ## Parallel Example
 ```
 # Launch T004-T007 together:
-Task: "Contract test POST /api/users in tests/contract/test_users_post.py"
-Task: "Contract test GET /api/users/{id} in tests/contract/test_users_get.py"
-Task: "Integration test registration in tests/integration/test_registration.py"
-Task: "Integration test auth in tests/integration/test_auth.py"
+Task: "Contract test POST /api/cells/execute in tests/contract/test_execute_cell.py"
+Task: "Contract test POST /api/progress/save in tests/contract/test_save_progress.py"
+Task: "Integration test code execution in tests/integration/test_code_execution.py"
+Task: "Integration test progress tracking in tests/integration/test_progress_tracking.py"
+
+# Launch T008-T011 together:
+Task: "Lesson model in src/models/lesson.py"
+Task: "Exercise model in src/models/exercise.py"
+Task: "UserProgress model in src/models/user_progress.py"
+Task: "NotebookCell model in src/models/notebook_cell.py"
+
+# Launch T012-T015 together:
+Task: "LessonService in src/services/lesson_service.py"
+Task: "ExerciseService in src/services/exercise_service.py"
+Task: "ProgressService in src/services/progress_service.py"
+Task: "NotebookService in src/services/notebook_service.py"
+
+# Launch T024-T027 together:
+Task: "Unit tests for validation in tests/unit/test_code_validation.py"
+Task: "Unit tests for error handling in tests/unit/test_error_handler.py"
+Task: "Update API documentation in docs/api.md"
+Task: "Create user guide based on quickstart.md in docs/user_guide.md"
 ```
 
 ## Notes

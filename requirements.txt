@@ -1,0 +1,5 @@
+# Jupyter Notebook Learning Tool Dependencies
+jupyter>=1.0.0
+notebook>=6.4.0
+ipython>=7.0.0
+pytest>=6.0.0

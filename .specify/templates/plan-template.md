@@ -47,7 +47,12 @@
 ## Constitution Check
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Based on PythonLearning Constitution v1.0.0:
+- Learning objectives must be clearly defined for each feature
+- TDD approach must be followed (tests written first)
+- Code clarity and readability are required
+- Complexity should progress gradually from simple to advanced
+- Documentation and reflection on learning must be included
 
 ## Project Structure
 
@@ -209,4 +214,4 @@ ios/ or android/
 - [ ] Complexity deviations documented
 
 ---
-*Based on Constitution v2.1.1 - See `/memory/constitution.md`*
+*Based on Constitution v1.0.0 - See `/memory/constitution.md`*
